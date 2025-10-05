@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Sidebar with Toggle</title>
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css"
+    />
+    <style>
+      body {
+        margin: 0;
+        font-family: Arial, sans-serif;
+        direction: ltr;
+      }
+
+      /* Sidebar */
+      .sidebar {
+        position: fixed;
+        top: 0;
+        left: 50%;
+        width: 70px;
+        height: 100vh;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+        transition: all 0.3s ease;
+        z-index: 999;
+      }
+
+      .sidebar a {
+        width: 100%;
+        color: white;
+        text-decoration: none;
+        height: 70px; /* ثبات الارتفاع */
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        position: relative;
+        transition: all 0.3s ease;
+      }
+
+      .sidebar a i {
+        font-size: 32px;
+      }
+
+      /* Tooltip label */
+      .sidebar a span {
+        position: absolute;
+        top: 0;
+        height: 100%;
+        display: flex;
+        align-items: center;
+        padding: 0 15px;
+        white-space: nowrap;
+        opacity: 0;
+        transform: translateX(-10px);
+        transition: all 0.3s ease;
+        pointer-events: none;
+        color: white;
+      }
+
+      /* لما تكون انجليزي النص يطلع يمين */
+      .sidebar.en a span {
+        left: 70px;
+        border-radius: 0 5px 5px 0;
+      }
+
+      /* لما تكون عربي النص يطلع شمال */
+      .sidebar.ar a span {
+        right: 70px;
+        border-radius: 5px 0 0 5px;
+        transform: translateX(10px);
+      }
+
+      .sidebar a:hover span {
+        opacity: 1;
+        transform: translateX(0);
+      }
+
+      /* Brand colors */
+      .facebook {
+        background: #1877f2;
+      }
+      .facebook span {
+        background: #1877f2;
+      }
+
+      .instagram {
+        background: #e4405f;
+      }
+      .instagram span {
+        background: #e4405f;
+      }
+
+      .twitter {
+        background: #1da1f2;
+      }
+      .twitter span {
+        background: #1da1f2;
+      }
+
+      .reddit {
+        background: #ff4500;
+      }
+      .reddit span {
+        background: #ff4500;
+      }
+
+      .whatsapp {
+        background: #25d366;
+      }
+      .whatsapp span {
+        background: #25d366;
+      }
+
+      /* Toggle button */
+      .toggle-btn {
+        position: fixed;
+        top: 20px;
+        right: 20px;
+        background: #4a90e2;
+        color: white;
+        border: none;
+        padding: 10px 15px;
+        border-radius: 8px;
+        cursor: pointer;
+        z-index: 1000;
+      }
+
+      .toggle-btn:hover {
+        background: #357abd;
+      }
+    </style>
+  </head>
+  <body>
+    <!-- Toggle Button -->
+    <button class="toggle-btn" id="toggleLang">🌐 Toggle EN/AR</button>
+
+    <!-- Sidebar -->
+    <div class="sidebar en" id="sidebar">
+      <a href="#" class="facebook"
+        ><i class="fab fa-facebook"></i
+        ><span data-en="Facebook" data-ar="فيسبوك">Facebook</span></a
+      >
+      <a href="#" class="instagram"
+        ><i class="fab fa-instagram"></i
+        ><span data-en="Instagram" data-ar="إنستجرام">Instagram</span></a
+      >
+      <a href="#" class="twitter"
+        ><i class="fab fa-twitter"></i
+        ><span data-en="Twitter" data-ar="تويتر">Twitter</span></a
+      >
+      <a href="#" class="reddit"
+        ><i class="fab fa-reddit"></i
+        ><span data-en="Reddit" data-ar="ريديت">Reddit</span></a
+      >
+      <a href="#" class="whatsapp"
+        ><i class="fab fa-whatsapp"></i
+        ><span data-en="WhatsApp" data-ar="واتساب">WhatsApp</span></a
+      >
+    </div>
+
+    <script>
+      const toggleBtn = document.getElementById("toggleLang");
+      const sidebar = document.getElementById("sidebar");
+      const spans = document.querySelectorAll(".sidebar a span");
+
+      let isArabic = false;
+
+      toggleBtn.addEventListener("click", () => {
+        isArabic = !isArabic;
+
+        if (isArabic) {
+          document.body.style.direction = "rtl";
+          sidebar.classList.remove("en");
+          sidebar.classList.add("ar");
+          spans.forEach((span) => {
+            span.textContent = span.dataset.ar;
+          });
+        } else {
+          document.body.style.direction = "ltr";
+          sidebar.classList.remove("ar");
+          sidebar.classList.add("en");
+          spans.forEach((span) => {
+            span.textContent = span.dataset.en;
+          });
+        }
+      });
+    </script>
+  </body>
+</html>
